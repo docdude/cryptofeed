@@ -1,0 +1,12 @@
+# Run spool-drain every 10 minutes
+# Deploy this to your local server: /etc/systemd/system/spool-drain.timer
+[Unit]
+Description=Spool drain timer (every 10 min)
+
+[Timer]
+OnBootSec=90
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

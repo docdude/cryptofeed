@@ -1,0 +1,14 @@
+# Deploy to ryanserver: /etc/systemd/system/notify-failure@.service
+# Sends Telegram alert when any service with OnFailure=notify-failure@%n.service fails.
+#
+# Requires:
+#   /home/johnny/spool/spool_notify.py
+#   /home/johnny/spool/config.yaml  (copy from VM)
+
+[Unit]
+Description=Notify Telegram on service failure (%i)
+
+[Service]
+Type=oneshot
+User=johnny
+ExecStart=/usr/bin/python3 /home/johnny/spool/spool_notify.py --config /home/johnny/spool/config.yaml "🚨 <b>%i FAILED</b> on ryanserver — check logs"

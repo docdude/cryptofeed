@@ -1,0 +1,7 @@
+[Unit]
+Description=Feed watchdog — alert on stale streams
+
+[Service]
+Type=oneshot
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_watchdog.py
+WorkingDirectory=/home/cryptofeed

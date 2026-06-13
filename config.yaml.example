@@ -1,0 +1,63 @@
+# Copy this to config.yaml and fill in your keys
+log:
+    filename: feedhandler.log
+    level: WARNING
+
+uvloop: True
+ignore_invalid_instruments: False
+backend_multiprocessing: False
+
+
+# Secrets for exchanges
+binance_futures:
+    key_id: null
+    key_secret: null
+binance_delivery:
+    key_id: null
+    key_secret: null
+bit.com:
+    key_id: null
+    key_secret: null
+bitget:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+bitmex:
+    key_id: null
+    key_secret: null
+bitfinex:
+    key_id: null
+    key_secret: null
+coinbase:
+    key_id: "organizations/{org_id}/apiKeys/{key_id}"
+    key_secret: "-----BEGIN EC PRIVATE KEY-----\nYOUR_KEY_HERE\n-----END EC PRIVATE KEY-----\n"
+    key_passphrase: null
+    ws_auth: false  # set true to authenticate WebSocket (not needed for public channels)
+deribit:
+    key_id: null
+    key_secret: null
+gemini:
+    key_id: null
+    key_secret: null
+    account_name: null   # this is an optional param needed only when using a master api key
+kraken:
+    key_id: null
+    key_secret: null
+kucoin:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+okcoin:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+okx:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+poloniex:
+    key_id: null
+    key_secret: null
+telegram:
+    token: "your-bot-token"
+    chat_id: "your-chat-id"

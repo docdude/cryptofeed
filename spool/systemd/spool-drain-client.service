@@ -1,0 +1,29 @@
+# Deploy to ryanserver: /etc/systemd/system/spool-drain.service
+#
+# Pulls verified parquet files from Hetzner VM.
+# Sends Telegram on failure via OnFailure unit.
+
+[Unit]
+Description=Spool drain — pull verified parquet files from Hetzner VM
+After=network-online.target
+Wants=network-online.target
+OnFailure=notify-failure@%n.service
+
+[Service]
+Type=oneshot
+User=johnny
+WorkingDirectory=/home/johnny/spool
+ExecStart=/usr/bin/python3 /home/johnny/spool/spool_drain.py \
+    --host <HETZNER_VM_IP> \
+    --local-dir /mnt/usb/market_data \
+    --ssh-user root \
+    --ssh-key /home/johnny/.ssh/id_ed25519_hetzner \
+    --config /home/johnny/spool/config.yaml \
+    --batch-size 50 \
+    --max-retries 5
+
+StandardOutput=append:/home/johnny/spool/drain.log
+StandardError=append:/home/johnny/spool/drain.log
+SyslogIdentifier=spool-drain
+
+TimeoutStartSec=600

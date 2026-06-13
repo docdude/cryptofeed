@@ -1,0 +1,11 @@
+# Run spool-scan every 5 minutes
+[Unit]
+Description=Spool scan timer (every 5 min)
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

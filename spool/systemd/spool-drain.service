@@ -1,0 +1,34 @@
+# Spool Drain — LOCAL SERVER side (pulls files from VM)
+# Deploy this to your local server: /etc/systemd/system/spool-drain.service
+[Unit]
+Description=Spool drain — pull verified parquet files from VM
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=YOUR_LOCAL_USER
+WorkingDirectory=/home/YOUR_LOCAL_USER
+
+# Adjust these for your setup:
+#   --host        VM IP or hostname
+#   --local-dir   where to store parquets locally
+#   --ssh-key     path to your SSH key
+#   --ssh-port    if non-standard
+ExecStart=/usr/bin/python3 /path/to/spool_drain.py \
+    --host YOUR_VM_IP \
+    --local-dir /data/market_data \
+    --ssh-user root \
+    --batch-size 50 \
+    --max-retries 5
+
+# Optional: Telegram notifications
+# Environment=SPOOL_NOTIFY_URL=https://api.telegram.org/botYOUR_TOKEN/sendMessage?chat_id=YOUR_CHAT_ID
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=spool-drain
+
+# Don't restart on failure — the timer will handle the next run
+Restart=no
+TimeoutStartSec=600

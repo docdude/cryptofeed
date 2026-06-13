@@ -1,0 +1,7 @@
+[Unit]
+Description=Daily data integrity report via Telegram
+
+[Service]
+Type=oneshot
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_integrity_report.py
+WorkingDirectory=/home/cryptofeed

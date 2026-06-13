@@ -1,0 +1,11 @@
+# Run spool-cleanup every 30 minutes
+[Unit]
+Description=Spool cleanup timer (every 30 min)
+
+[Timer]
+OnBootSec=120
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

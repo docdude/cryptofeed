@@ -1,0 +1,10 @@
+[Unit]
+Description=Run feed watchdog every 3 minutes
+
+[Timer]
+OnBootSec=60
+OnUnitActiveSec=3min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

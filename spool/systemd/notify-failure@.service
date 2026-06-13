@@ -1,0 +1,8 @@
+# Notify on collector failure — triggered by OnFailure= in cryptofeed.service
+[Unit]
+Description=Notify Telegram on cryptofeed collector failure
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_notify.py "🚨 <b>cryptofeed collector FAILED</b> on %H — check logs"

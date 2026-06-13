@@ -1,0 +1,15 @@
+# Spool Cleanup — VM-side (deletes acked files from disk)
+[Unit]
+Description=Spool cleanup — delete acknowledged parquet files
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/home/cryptofeed/spool
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_serve.py --data-dir /mnt/market_data cleanup
+Environment=SPOOL_DB=/mnt/market_data/.spool/state.db
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=spool-cleanup

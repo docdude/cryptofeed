@@ -1,0 +1,53 @@
+# Example Config File
+log:
+    filename: feedhandler.log
+    level: WARNING
+
+# Enable UVLoop (if not installed, will not cause errors)
+uvloop: True
+
+# Secrets for exchanges
+bit.com:
+    key_id: null
+    key_secret: null
+bitmex:
+    key_id: null
+    key_secret: null
+bitfinex:
+    key_id: null
+    key_secret: null
+coinbase:
+    key_id: "organizations/ca7348fd-6d6b-422c-9de1-24a62f945cfa/apiKeys/d30700fe-ca70-4f0d-8604-4be26f8453ce"
+    key_secret: "-----BEGIN EC PRIVATE KEY-----\nMHcCAQEEIEq8szcJ+S+SCuBf5dG87xME1auU4iMRtXaGkhHjK6lvoAoGCCqGSM49\nAwEHoUQDQgAElc3NoG9N79/SF1LiRG42T1X1DdlZxN9lZaod0DLNsrxQwhNOQ0jq\ntgB5L8BIVrEbESCql3yA3BZL7WbqwSjOgg==\n-----END EC PRIVATE KEY-----\n"
+    key_passphrase: null
+poloniex:
+    key_id: null
+    key_secret: null
+gemini:
+    key_id: null
+    key_secret: null
+    account_name: null   # this is an optional param needed only when using a master api key
+kraken:
+    key_id: null
+    key_secret: null
+deribit:
+    key_id: TestID
+    key_secret: ClientSecret
+binance_futures:
+    key_id: null
+    key_secret: null
+binance_delivery:
+    key_id: null
+    key_secret: null
+okcoin:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+okx:
+    key_id: null
+    key_secret: null
+    key_passphrase: null
+kucoin:
+    key_id: test
+    key_secret: test
+    key_passphrase: test

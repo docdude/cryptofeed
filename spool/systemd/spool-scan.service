@@ -1,0 +1,16 @@
+# Spool Scan — VM-side (registers completed parquets + computes SHA256)
+[Unit]
+Description=Spool scanner for market data parquet files
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/home/cryptofeed/spool
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_scan.py --data-dir /mnt/market_data --once
+Environment=SPOOL_DB=/mnt/market_data/.spool/state.db
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=spool-scan

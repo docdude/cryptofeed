@@ -1,0 +1,7 @@
+[Unit]
+Description=Collect parquet file stats into metrics.db
+
+[Service]
+Type=oneshot
+ExecStart=/home/cryptofeed/.venv/bin/python3 /home/cryptofeed/spool/spool_stats.py
+WorkingDirectory=/home/cryptofeed
