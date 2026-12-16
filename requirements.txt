@@ -10,7 +10,7 @@ uvloop
 websockets>=14.1
 yapic.json>=1.6.3
 PyJWT==2.8.0
-cryptography==42.0.5
+cryptography==51.0.1
 pyarrow
 duckdb
 numpy
