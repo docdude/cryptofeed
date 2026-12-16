@@ -9,7 +9,7 @@ requests>=2.18.4
 uvloop
 websockets>=14.1
 yapic.json>=1.6.3
-PyJWT==2.8.0
+PyJWT==2.15.1
 cryptography==42.0.5
 pyarrow
 duckdb
